@@ -1,0 +1,43 @@
+{
+  "apps": [
+    {
+      "name": "silverav2-backend",
+      "cwd": "/vps/srv/apps/silverav2/server",
+      "script": "npm",
+      "args": "start",
+      "exec_mode": "fork",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "max_memory_restart": "500M",
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 3852
+      },
+      "log_file": "/vps/srv/apps/silverav2/logs/backend.log",
+      "out_file": "/vps/srv/apps/silverav2/logs/backend-out.log",
+      "error_file": "/vps/srv/apps/silverav2/logs/backend-error.log",
+      "merge_logs": true,
+      "time": true
+    },
+    {
+      "name": "silverav2-frontend",
+      "cwd": "/vps/srv/apps/silverav2/frontend",
+      "script": "node",
+      "args": "server.js",
+      "exec_mode": "fork",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "max_memory_restart": "200M",
+      "env": {
+        "PORT": 3865
+      },
+      "log_file": "/vps/srv/apps/silverav2/logs/frontend.log",
+      "out_file": "/vps/srv/apps/silverav2/logs/frontend-out.log",
+      "error_file": "/vps/srv/apps/silverav2/logs/frontend-error.log",
+      "merge_logs": true,
+      "time": true
+    }
+  ]
+}

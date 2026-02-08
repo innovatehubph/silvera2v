@@ -1,0 +1,70 @@
+/* Dark Theme Styles */
+.dark-theme body {
+    background-color: #1f2937;
+    color: #e5e7eb;
+}
+
+.dark-theme .top-header,
+.dark-theme .page-footer,
+.dark-theme .product-card,
+.dark-theme .stat-card,
+.dark-theme .card {
+    background-color: #374151;
+    border-color: #4b5563;
+}
+
+.dark-theme .searchbar input {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.dark-theme .nav-link,
+.dark-theme .category-img figcaption,
+.dark-theme .product-title {
+    color: #e5e7eb;
+}
+
+.dark-theme .page-footer .nav-link .icon,
+.dark-theme .page-footer .nav-link .name {
+    color: #9ca3af;
+}
+
+.dark-theme .sidebar-nav ul li a {
+    color: #e5e7eb;
+}
+
+.dark-theme .sidebar-nav ul li a:hover {
+    background-color: #1f2937;
+}
+
+.dark-theme .sidebar-nav ul ul {
+    background-color: #1f2937;
+}
+
+.dark-theme .review-item {
+    background-color: #374151;
+}
+
+.dark-theme .form-control {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.dark-theme .form-control:focus {
+    background-color: #1f2937;
+    border-color: #6366f1;
+    color: #e5e7eb;
+}
+
+.dark-theme .btn-outline-secondary {
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.dark-theme .btn-outline-secondary:hover {
+    background-color: #374151;
+    border-color: #6366f1;
+    color: #6366f1;
+}

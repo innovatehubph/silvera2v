@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilveraV2 - Luxury Filipino Shopping</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+    <!-- MetisMenu CSS -->
+    <link rel="stylesheet" href="assets/css/metisMenu.min.css">
+
+    <!-- Slick CSS -->
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/slick-theme.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome -->
+a\
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Styles for SilveraV2 */
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #EC4899;
+            --accent-color: #F59E0B;
+            --dark-color: #1F2937;
+            --light-color: #F3F4F6;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            /* background-color: #f8f9fa; */ /* Overridden by theme */
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Styles */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            max-height: 40px;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 50px 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icons a {
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .header-icons .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* Category Section */
+        .category-section {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .category-item span {
+            display: block;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        /* Banner Slider */
+        .banner-slider {
+            margin: 20px 0;
+        }
+
+        .banner-slider img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h3 {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: #6B7280;
+            margin: 0;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card .product-image {
+            position: relative;
+            padding-top: 100%;
+            background: #f3f4f6;
+        }
+
+        .product-card .product-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            transition: bottom 0.3s;
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0;
+        }
+
+        .product-card .product-actions button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light-color);
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .product-card .product-actions button:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .product-card .product-info {
+            padding: 15px;
+        }
+
+        .product-card .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-card .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .product-card .product-price .old-price {
+            font-size: 12px;
+            color: #9CA3AF;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        /* Feature Boxes */
+        .feature-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-box .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .feature-box .icon.bg-primary { background: var(--primary-color); }
+        .feature-box .icon.bg-secondary { background: var(--secondary-color); }
+        .feature-box .icon.bg-accent { background: var(--accent-color); }
+        .feature-box .icon.bg-success { background: #10B981; }
+
+        .feature-box h6 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .feature-box p {
+            color: #6B7280;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Review Cards */
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin: 10px;
+        }
+
+        .review-card .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-card .reviewer-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-card .reviewer-info h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .review-card .reviewer-info .rating {
+            color: var(--accent-color);
+            font-size: 12px;
+        }
+
+        .review-card p {
+            color: #6B7280;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+            transition: left 0.3s;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            padding: 15px 0;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background: var(--light-color);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .sidebar-nav ul ul {
+            background: #f9fafb;
+        }
+
+        .sidebar-nav ul ul li a {
+            padding-left: 50px;
+            font-size: 14px;
+        }
+
+        /* Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .footer-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #6B7280;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover,
+        .footer-nav a.active {
+            color: var(--primary-color);
+        }
+
+        .footer-nav a i {
+            font-size: 18px;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        /* Loader */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loader-wrapper.hidden {
+            display: none;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding-bottom: 80px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border: none;
+            border-radius: 16px;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .dashboard-card .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .dashboard-card .card-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .dashboard-card .card-label {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (min-width: 992px) {
+            .sidebar {
+                left: 0;
+            }
+
+            .footer-nav {
+                left: 300px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .footer-nav {
+                left: 0;
+            }
+        }
+    </style>    <!-- SilveraV2 Custom CSS - Dark Purple Theme -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="loader-wrapper" id="page-loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/avatars/01.webp" alt="User" id="sidebar-avatar">
+            <h6 id="sidebar-username">Hi! User</h6>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" class="active" onclick="showPage('dashboard'); return false;">
+                    <i class="fa-solid fa-house"></i> Home
+                </a></li>
+                <li><a href="#" onclick="showPage('profile'); return false;">
+                    <i class="fa-regular fa-user"></i> Account
+                </a></li>
+                <li>
+                    <a href="javascript:;">
+                        <i class="fa-solid fa-shop"></i> Shop Pages <i class="fa-solid fa-chevron-right float-end"></i>
+                    </a>
+                    <ul>
+                        <li><a href="#" onclick="showPage('products'); return false;">
+                            <i class="fa-solid fa-store"></i> Shop
+                        </a></li>
+                        <li><a href="#" onclick="showPage('cart'); return false;">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart
+                        </a></li>
+                        <li><a href="#" onclick="showPage('wishlist'); return false;">
+                            <i class="fa-regular fa-heart"></i> Wishlist
+                        </a></li>
+                        <li><a href="#" onclick="showPage('orders'); return false;">
+                            <i class="fa-solid fa-box"></i> My Orders
+                        </a></li>
+                        <li><a href="#" onclick="showPage('checkout'); return false;">
+                            <i class="fa-solid fa-credit-card"></i> Checkout
+                        </a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:;">
+                        <i class="fa-solid fa-layer-group"></i> Categories <i class="fa-solid fa-chevron-right float-end"></i>
+                    </a>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('all'); return false;">
+                            <i class="fa-solid fa-border-all"></i> All Categories
+                        </a></li>
+                        <li><a href="#" onclick="filterByCategory('fashion'); return false;">
+                            <i class="fa-solid fa-shirt"></i> Fashion
+                        </a></li>
+                        <li><a href="#" onclick="filterByCategory('electronics'); return false;">
+                            <i class="fa-solid fa-mobile-screen"></i> Electronics
+                        </a></li>
+                        <li><a href="#" onclick="filterByCategory('home'); return false;">
+                            <i class="fa-solid fa-house"></i> Home & Living
+                        </a></li>
+                        <li><a href="#" onclick="filterByCategory('beauty'); return false;">
+                            <i class="fa-solid fa-spa"></i> Beauty
+                        </a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="showPage('admin'); return false;" id="admin-link" style="display: none;">
+                    <i class="fa-solid fa-cog"></i> Admin Panel
+                </a></li>
+                <li><a href="#" onclick="logout(); return false;">
+                    <i class="fa-solid fa-sign-out-alt"></i> Logout
+                </a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="sidebar-header p-3 border-bottom d-flex justify-content-between align-items-center bg-primary text-white">
+            <h5 class="mb-0"><i class="fa-solid fa-cart-shopping me-2"></i>Shopping Cart</h5>
+            <button class="btn-close btn-close-white" onclick="toggleCart()"></button>
+        </div>
+        <div class="cart-body flex-grow-1 p-3" id="cart-sidebar-items">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer p-3 border-top">
+            <div class="d-flex justify-content-between mb-2">
+                <span>Subtotal</span>
+                <span id="cart-sidebar-total">₱0</span>
+            </div>
+            <button class="btn btn-primary w-100" onclick="showPage('cart'); toggleCart();">
+                View Cart
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <button class="btn btn-link text-white" onclick="toggleSidebar()">
+                            <i class="fa-solid fa-bars fs-4"></i>
+                        </button>
+                    </div>
+                    <div class="col">
+                        <a href="#" onclick="goHome(); return false;">
+                            <img src="assets/images/logo.png" alt="Silvera" class="logo">
+                        </a>
+                    </div>
+                    <div class="col d-none d-md-block">
+                        <div class="search-box">
+                            <input type="text" id="global-search" placeholder="Search for products..." onkeyup="handleSearch(this.value)">
+                            <button onclick="performSearch()">
+                                <i class="fa-solid fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="header-icons">
+                            <div class="form-check form-switch m-0">
+                                <input class="form-check-input" type="checkbox" id="dark-mode-toggle" style="width: 3em; cursor: pointer;">
+                            </div>
+                            <a href="#" onclick="toggleCart(); return false;">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span class="badge" id="cart-count">0</span>
+                            </a>
+                            <div id="auth-buttons">
+                                <a href="#" class="btn btn-link text-white" onclick="showLoginModal(); return false;">
+                                    <i class="fa-solid fa-user"></i>
+                                </a>
+                            </div>
+                            <div id="user-menu" style="display: none;">
+                                <a href="#" class="btn btn-link text-white dropdown-toggle" data-bs-toggle="dropdown">
+                                    <i class="fa-regular fa-user"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="#" onclick="showPage('dashboard'); return false;">
+                                        <i class="fa-solid fa-house me-2"></i>Dashboard
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="showPage('profile'); return false;">
+                                        <i class="fa-solid fa-user me-2"></i>My Profile
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="showPage('orders'); return false;">
+                                        <i class="fa-solid fa-box me-2"></i>My Orders
+                                    </a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#" onclick="logout(); return false;">
+                                        <i class="fa-solid fa-sign-out-alt me-2"></i>Logout
+                                    </a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Category Section -->
+        <section class="category-section">
+            <div class="container">
+                <div class="row g-3" id="category-section">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Sections -->
+        <div class="container">
+            <!-- Dashboard Page (Authenticated Users) -->
+            <section class="page-section active" id="dashboard-page">
+                <!-- Banner Slider -->
+                <div class="banner-slider mb-4">
+                    <div><img src="assets/images/banner-sliders/01.webp" alt="New Collection"></div>
+                    <div><img src="assets/images/banner-sliders/02.webp" alt="Summer Sale"></div>
+                    <div><img src="assets/images/banner-sliders/03.webp" alt="Premium Quality"></div>
+                    <div><img src="assets/images/banner-sliders/04.webp" alt="New Arrivals"></div>
+                    <div><img src="assets/images/banner-sliders/05.webp" alt="Best Sellers"></div>
+                    <div><img src="assets/images/banner-sliders/06.webp" alt="Special Offer"></div>
+                </div>
+
+                <!-- Features -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <div class="icon bg-primary"><i class="fa-solid fa-truck"></i></div>
+                            <h6>Free Delivery</h6>
+                            <p>Orders over ₱500</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <div class="icon bg-secondary"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h6>Secure Payment</h6>
+                            <p>100% protected</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <div class="icon bg-accent"><i class="fa-solid fa-rotate-left"></i></div>
+                            <h6>Free Returns</h6>
+                            <p>30 day policy</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <div class="icon bg-success"><i class="fa-solid fa-headset"></i></div>
+                            <h6>24/7 Support</h6>
+                            <p>Dedicated support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending Products -->
+                <div class="section-title">
+                    <h3>Trending</h3>
+                    <p>Top picks for you</p>
+                </div>
+                <div class="row g-3" id="trending-products">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <!-- Client Reviews -->
+                <div class="section-title mt-4">
+                    <h3>Client Reviews</h3>
+                    <p>What our customers say</p>
+                </div>
+                <div class="review-slider mb-4">
+                    <div class="review-card">
+                        <div class="reviewer-info">
+                            <img src="assets/images/avatars/01.webp" alt="Customer">
+                            <div>
+                                <h6>Maria Santos</h6>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p>"Amazing quality and fast delivery! Will definitely order again."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="reviewer-info">
+                            <img src="assets/images/avatars/01.webp" alt="Customer">
+                            <div>
+                                <h6>John Dizon</h6>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p>"Great selection of products. Very satisfied with my purchase!"</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="reviewer-info">
+                            <img src="assets/images/avatars/01.webp" alt="Customer">
+                            <div>
+                                <h6>Sarah Lee</h6>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p>"Best online shopping experience ever. Highly recommended!"</p>
+                    </div>
+                </div>
+
+                <!-- Trending In Shoes -->
+                <div class="section-title mt-4">
+                    <h3>Trending In Shoes</h3>
+                    <p>Step out in style</p>
+                </div>
+                <div class="row g-3 mb-4" id="trending-shoes">
+                    <!-- Shoes products will be loaded here -->
+                </div>
+
+                <!-- Top Brands -->
+                <div class="section-title mt-4">
+                    <h3>Top Brands</h3>
+                    <p>Trusted by millions</p>
+                </div>
+                <div class="row g-3 mb-4" id="top-brands">
+                    <div class="col-4 col-md-2"><img src="assets/images/brands/01.webp" alt="Brand" class="img-fluid"></div>
+                    <div class="col-4 col-md-2"><img src="assets/images/brands/02.webp" alt="Brand" class="img-fluid"></div>
+                    <div class="col-4 col-md-2"><img src="assets/images/brands/03.webp" alt="Brand" class="img-fluid"></div>
+                    <div class="col-4 col-md-2"><img src="assets/images/brands/04.webp" alt="Brand" class="img-fluid"></div>
+                    <div class="col-4 col-md-2"><img src="assets/images/brands/05.webp" alt="Brand" class="img-fluid"></div>
+                    <div class="col-4 col-md-2"><img src="assets/images/brands/06.webp" alt="Brand" class="img-fluid"></div>
+                </div>
+
+                <!-- Accessories -->
+                <div class="section-title mt-4">
+                    <h3>Accessories</h3>
+                    <p>Complete your look</p>
+                </div>
+                <div class="row g-3 mb-4" id="accessories">
+                    <!-- Accessories will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Products Page -->
+            <section class="page-section" id="products-page">
+                <h4 class="mb-4">Shop</h4>
+                <div class="row g-3" id="all-products">
+                    <!-- All products will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Cart Page -->
+            <section class="page-section" id="cart-page">
+                <h4 class="mb-4">Shopping Cart</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="dashboard-card">
+                            <div id="cart-items">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5 class="mb-3">Order Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal">₱0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <span>₱50</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax (12%)</span>
+                                <span id="cart-tax">₱0</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold mb-3">
+                                <span>Total</span>
+                                <span id="cart-total">₱0</span>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="showPage('checkout')">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wishlist Page -->
+            <section class="page-section" id="wishlist-page">
+                <h4 class="mb-4">My Wishlist</h4>
+                <div class="row g-3" id="wishlist-items">
+                    <!-- Wishlist items will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Orders Page -->
+            <section class="page-section" id="orders-page">
+                <h4 class="mb-4">My Orders</h4>
+                <div id="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Checkout Page -->
+            <section class="page-section" id="checkout-page">
+                <h4 class="mb-4">Checkout</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="dashboard-card">
+                            <h5 class="mb-3">Shipping Information</h5>
+                            <form id="checkout-form">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="checkout-name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="checkout-phone" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Address</label>
+                                        <textarea class="form-control" id="checkout-address" rows="2" required></textarea>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control" id="checkout-city" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Province</label>
+                                        <input type="text" class="form-control" id="checkout-province" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">ZIP Code</label>
+                                        <input type="text" class="form-control" id="checkout-zip" required>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="dashboard-card">
+                            <h5 class="mb-3">Payment Method</h5>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment" id="payment-cod" value="cod" checked>
+                                <label class="form-check-label" for="payment-cod">
+                                    <i class="fa-solid fa-money-bill-wave me-2"></i>Cash on Delivery
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment" id="payment-gcash" value="gcash">
+                                <label class="form-check-label" for="payment-gcash">
+                                    <i class="fa-solid fa-mobile-screen me-2"></i>GCash
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="payment-card" value="card">
+                                <label class="form-check-label" for="payment-card">
+                                    <i class="fa-regular fa-credit-card me-2"></i>Credit/Debit Card
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5 class="mb-3">Order Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">₱0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <span>₱50</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax (12%)</span>
+                                <span id="checkout-tax">₱0</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold mb-3">
+                                <span>Total</span>
+                                <span id="checkout-total">₱0</span>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="placeOrder()">
+                                <i class="fa-solid fa-lock me-2"></i>Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section class="page-section" id="profile-page">
+                <h4 class="mb-4">My Profile</h4>
+                <div class="dashboard-card">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 100px; height: 100px; font-size: 2.5rem;" id="profile-avatar">
+                                U
+                            </div>
+                            <h5 id="profile-name">User Name</h5>
+                            <p class="text-muted" id="profile-email">user@email.com</p>
+                        </div>
+                        <div class="col-md-8">
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="profile-name-input">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profile-email-input" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="profile-phone-input">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control" id="profile-city-input">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Address</label>
+                                        <textarea class="form-control" id="profile-address-input" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-primary" onclick="updateProfile()">
+                                            <i class="fa-solid fa-save me-2"></i>Save Changes
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Page -->
+            <section class="page-section" id="admin-page">
+                <h4 class="mb-4">Admin Dashboard</h4>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="dashboard-card">
+                            <h6 class="text-muted">Total Sales</h6>
+                            <h4 id="admin-total-sales">₱0</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card">
+                            <h6 class="text-muted">Total Orders</h6>
+                            <h4 id="admin-total-orders">0</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card">
+                            <h6 class="text-muted">Total Products</h6>
+                            <h4 id="admin-total-products">0</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-card">
+                            <h6 class="text-muted">Total Users</h6>
+                            <h4 id="admin-total-users">0</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Products Management</h5>
+                        <button class="btn btn-primary btn-sm" onclick="showAddProductModal()">
+                            <i class="fa-solid fa-plus me-1"></i>Add Product
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table">
+                                <!-- Admin products will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="#" class="active" onclick="showPage('dashboard'); return false;">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" onclick="showPage('categories'); return false;">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+        <a href="#" onclick="showPage('products'); return false;">
+            <i class="fa-solid fa-shop"></i>
+            <span>Shop</span>
+        </a>
+        <a href="#" onclick="navigateToCart(); return false;">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Cart</span>
+        </a>
+        <a href="#" id="footer-account-link" onclick="showPage('dashboard'); return false;">
+            <i class="fa-regular fa-user"></i>
+            <span>Account</span>
+        </a>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="login-modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <h4 class="text-center mb-3">Welcome Back!</h4>
+                    <p class="text-center text-muted mb-4">Sign in to your account</p>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0">
+                        Don't have an account? 
+                        <a href="#" onclick="showRegisterModal(); return false;">Sign Up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="register-modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <h4 class="text-center mb-3">Create Account</h4>
+                    <p class="text-center text-muted mb-4">Join Silvera today</p>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="register-name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="register-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="register-password" placeholder="Create a password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0">
+                        Already have an account? 
+                        <a href="#" onclick="closeModal('register-modal'); showLoginModal(); return false;">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metisMenu.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+logs/
+*.log
+dist/
+build/
+.env
+.DS_Store
+coverage/
+.nyc_output/
