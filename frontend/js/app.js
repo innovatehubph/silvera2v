@@ -809,11 +809,17 @@ async function placeOrder() {
         return;
     }
 
-    // Validate form
+    if (appState.cart.length === 0) {
+        showToast('Your cart is empty', 'warning');
+        return;
+    }
+
     const name = document.getElementById('shipping-name').value;
     const email = document.getElementById('shipping-email').value;
     const phone = document.getElementById('shipping-phone').value;
     const address = document.getElementById('shipping-address').value;
+    const city = document.getElementById('shipping-city').value;
+    const postal = document.getElementById('shipping-postal').value;
 
     if (!name || !email || !phone || !address) {
         showToast('Please fill in all required fields', 'warning');
@@ -821,40 +827,43 @@ async function placeOrder() {
     }
 
     try {
-        // Create order
-        const order = {
-            id: 'ORD-' + Date.now(),
-            date: new Date().toISOString().split('T')[0],
-            status: 'Processing',
-            items: [...appState.cart],
-            shipping: {
-                name,
-                email,
-                phone,
-                address,
-                city: document.getElementById('shipping-city').value,
-                postal: document.getElementById('shipping-postal').value
-            },
-            payment: document.querySelector('input[name="payment"]:checked').value,
-            total: appState.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 1.12 + 50
+        const orderData = {
+            items: appState.cart.map(item => ({
+                productId: item.id,
+                quantity: item.quantity
+            })),
+            shippingAddress: { name, email, phone, address, city, postal },
+            billingAddress: { name, email, phone, address, city, postal },
+            paymentMethod: document.querySelector('input[name="payment"]:checked').value,
+            notes: ''
         };
 
-        // Clear cart
-        appState.cart = [];
-        saveCart();
-        updateCartCount();
+        const response = await fetch('/api/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('silvera_token')}`
+            },
+            body: JSON.stringify(orderData)
+        });
 
-        // Add to orders
-        appState.orders.unshift(order);
-
-        showToast('Order placed successfully!', 'success');
-        showPage('orders');
-
+        if (response.ok) {
+            const result = await response.json();
+            appState.cart = [];
+            saveCart();
+            updateCartCount();
+            showToast('Order placed successfully!', 'success');
+            showPage('orders');
+        } else {
+            const error = await response.json();
+            showToast(error.error || 'Failed to place order', 'error');
+        }
     } catch (error) {
         console.error('Order error:', error);
         showToast('Failed to place order. Please try again.', 'error');
     }
 }
+
 
 // Admin Functions
 function loadAdminData() {
